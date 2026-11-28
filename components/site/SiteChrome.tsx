@@ -1,4 +1,11 @@
-import { normalizeRoutePath, type SiteConfig, type Route } from '../../lib/site-config';
+'use client';
+
+import { usePathname } from 'next/navigation';
+import type { SiteConfig } from '../../lib/site-config';
+
+function normalizeRoutePath(path: string) {
+  return path.replace(/\/+$/, '') || '/';
+}
 import { uiStringsFor } from '../../lib/ui-strings';
 
 function Brand({ config }: { config: SiteConfig }) {
@@ -8,9 +15,10 @@ function Brand({ config }: { config: SiteConfig }) {
   </a>;
 }
 
-export function SiteHeader({ config, route }: { config: SiteConfig; route: Route }) {
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const t = uiStringsFor(config.language);
-  const current = normalizeRoutePath(route.path);
+  const pathname = usePathname();
+  const current = normalizeRoutePath(currentPath ?? pathname ?? "/");
   const links = config.nav ?? [];
   const action = links.find(link => normalizeRoutePath(link.href) === '/');
   return <>
@@ -20,7 +28,6 @@ export function SiteHeader({ config, route }: { config: SiteConfig; route: Route
         <Brand config={config} />
         <nav aria-label={t.navigation} className="site-nav">
           {links.filter(link => link !== action).map(link => <a key={link.href} href={link.href} aria-current={normalizeRoutePath(link.href) === current ? 'page' : undefined}>{link.label}</a>)}
-          <a href="/api/auth/google/start" data-shipsite-google-login>{t.signIn}</a>
           {action && <a className="header-action" href={action.href} aria-current={current === '/' ? 'page' : undefined}>{action.label}</a>}
         </nav>
       </div>
