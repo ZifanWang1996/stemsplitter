@@ -18,6 +18,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
         <img className="entrance-photo" src="/images/entrance.jpg" width={560} height={224} alt={t.entranceAlt} />
       </div>
       <div className="home-guide">
+        <div className="wrap entrance-note"><p className="reading">{t.lastUpdated} <time dateTime="2026-11-28">{new Intl.DateTimeFormat(config.language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date('2026-11-28'))}</time></p></div>
         {note && <div className="wrap entrance-note"><p className="reading">{renderCopy(note)}</p></div>}
         {content.sections.map(section => <section className="wrap rehearsal-section" key={section.id} id={section.id}>
           <div className="reading"><h2>{section.title}</h2><p>{renderCopy(section.body)}</p>

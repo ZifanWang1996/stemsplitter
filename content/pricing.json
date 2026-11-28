@@ -18,30 +18,30 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. Free use runs on your own device, with no sign-in and no daily count. No free cloud audio minutes, trials or credits."
+          "body": "$0. Split one song at a time on your device and keep both full-length WAV tracks. No account or audio upload."
         },
         {
           "title": "Rehearsal",
-          "body": "$5 for the first month for new customers. ~~$10/month~~. Then $10 a month. Most popular."
+          "body": "$5 for the first month for new customers. Regular price $10/month. Then $10/month."
         },
         {
           "title": "Rehearsal",
-          "body": "$8.33/month equivalent. Save 17% against the regular monthly price. Billed $100 yearly."
+          "body": "$8.33/month equivalent. Save 17% compared with the regular monthly price. Billed $100 yearly."
         },
         {
           "title": "Studio",
-          "body": "$20 a month."
+          "body": "$20/month. One charge each month."
         },
         {
           "title": "Studio",
-          "body": "$16.67/month equivalent. Save 17% against monthly billing. Billed $200 yearly."
+          "body": "$16.67/month equivalent. Save 17% compared with the regular monthly price. Billed $200 yearly."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "Compare plans",
-      "body": "Every paid audio minute sends your input to the site's server.",
+      "body": "Cloud plans would process submitted recordings on a server rather than on your device.",
       "table": {
         "caption": "Which plan fits your set list?",
         "columns": [
@@ -75,25 +75,25 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Sign in at checkout."
+      "body": "Cloud subscriptions are not available yet. Here’s how billing is planned to work."
     }
   ],
   "faq": [
     {
-      "question": "When does my subscription renew?",
-      "answer": "It renews on the same billing schedule you selected at checkout."
+      "question": "When would my subscription renew?",
+      "answer": "It would renew monthly or yearly according to the billing period you chose. The audio allowance would reset monthly on either schedule."
     },
     {
-      "question": "Can I cancel before the next charge?",
-      "answer": "Yes. Cancel before your renewal date to stop the next charge. See the [subscription terms](/terms/)."
+      "question": "Could I cancel before the next charge?",
+      "answer": "Yes. The planned subscriptions would stop renewing if you cancel before the renewal date. See the [terms of service](/terms/)."
     },
     {
-      "question": "How do I ask for a refund?",
-      "answer": "Send a [billing request](/contact/) with your receipt reference. A request does not guarantee a refund; applicable refund rights still apply."
+      "question": "Where can I ask a billing question?",
+      "answer": "Use the [contact form](/contact/) and include a receipt reference if you have one. Please do not send card details."
     },
     {
       "question": "What if I use all my audio minutes?",
-      "answer": "If this month's allowance is used, you can keep splitting songs on your device or choose a plan with more minutes if one is available."
+      "answer": "You could wait for the next monthly reset or keep splitting individual songs on your device. Unused cloud minutes would not carry over."
     }
   ],
   "schema": {

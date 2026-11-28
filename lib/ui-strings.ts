@@ -18,7 +18,8 @@
 /** Every string the site's code uses, in the primary language. */
 const primary = {
   toolTitle: "Separate your song",
-  toolHint: "Choose an audio file you have permission to use.",
+  toolHint: "MP3 or WAV. Your song stays on this device.",
+  lastUpdated: "Last updated",
   drop: "Drop a song here",
   formats: "MP3 or WAV",
   choose: "Choose file",
@@ -65,7 +66,10 @@ const primary = {
   sendMessage: "Send message",
   contactError: "Your message wasn’t sent. Please try again.",
   openSplitter: "Open the song splitter",
-  planComingSoon: "Not available yet",
+  planComingSoon: "Cloud subscriptions are not available yet.",
+  billingPeriod: "Billing period",
+  billingMonthly: "Monthly",
+  billingYearly: "Yearly",
   termsContents: "On this page",
   planFeature: "Feature",
   faq: "Frequently asked questions",
