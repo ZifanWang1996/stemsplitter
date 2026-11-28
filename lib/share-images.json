@@ -1,1 +1,8 @@
-{}
+{
+  "/images/entrance.jpg": {
+    "src": "/images/derived/share/entrance.ca4f5299.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "ca4f5299a6a22da09f450d8925344244f4068f1c078263b66b0f0318e9fe5864"
+  }
+}

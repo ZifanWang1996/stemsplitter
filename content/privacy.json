@@ -1,10 +1,30 @@
 {
-  "title": "Stemsplitter Privacy and Your Audio",
-  "description": "Find out where Stemsplitter processes your song, what sign-in is for, and how to make a privacy request.",
-  "h1": "Privacy and your audio",
-  "heroText": "Stemsplitter is an independent site run by its owner. Where your song is processed depends on whether you use the free tool or a paid plan.",
+  "title": "Privacy Policy — Stemsplitter",
+  "description": "Privacy Policy for Stemsplitter: data practices, commitments, and how to reach the operator.",
+  "h1": "Privacy Policy",
+  "heroText": "This page states the privacy policy for Stemsplitter. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
+    {
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "Browsing and free separation do not require an account. If you contact us, we store the reply email and message you send. Paid use also involves account and subscription records and the audio you explicitly send for processing."
+    },
+    {
+      "id": "rights-contact",
+      "title": "Rights/Contact",
+      "body": "Use the [contact form](/contact/) to ask what data relates to you or request a correction or deletion. Include the email you used, but do not send audio or card details."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "Stemsplitter is independently operated and is not endorsed by the other products it describes."
+    },
     {
       "id": "audio",
       "title": "Where audio goes",
@@ -29,20 +49,8 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Stemsplitter",
-        "item": "https://site.example/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Privacy",
-        "item": "https://site.example/privacy/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-11-28"
   }
 }
