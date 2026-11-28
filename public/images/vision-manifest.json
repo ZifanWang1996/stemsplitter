@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-28T07:01:47.394Z",
+  "assets": {
+    "/images/chord.jpg": {
+      "path": "/images/chord.jpg",
+      "width": 1880,
+      "height": 1201,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#060606",
+        "#161717",
+        "#363839",
+        "#262728",
+        "#545455"
+      ],
+      "contentDescription": "A hand presses piano keys in a high-contrast black-and-white close-up.",
+      "subjectTags": [
+        "hand",
+        "piano",
+        "keys",
+        "playing",
+        "music"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T07:01:47.394Z",
+      "sourceEtag": "af6361ed441bea6b7de4785cd9bd725f"
+    },
+    "/images/chorus.jpg": {
+      "path": "/images/chorus.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#090809",
+        "#171518",
+        "#27272b",
+        "#383537",
+        "#45474c"
+      ],
+      "contentDescription": "A choir stands in rows holding sheet music while a conductor raises an arm in front of them.",
+      "subjectTags": [
+        "choir",
+        "singers",
+        "conductor",
+        "sheet-music",
+        "rehearsal"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 87,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T07:01:47.394Z",
+      "sourceEtag": "1f4b10f9aabfa85512836a4d3d886e14"
+    },
+    "/images/entrance.jpg": {
+      "path": "/images/entrance.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#17171a",
+        "#2a2626",
+        "#050506",
+        "#493c3c",
+        "#171b22"
+      ],
+      "contentDescription": "A woman sings into a handheld microphone in a dim rehearsal room, with a saxophone player and drum kit nearby.",
+      "subjectTags": [
+        "singer",
+        "microphone",
+        "rehearsal",
+        "band",
+        "music"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T07:01:47.394Z",
+      "sourceEtag": "ce443be1e629649b75a072c3d3fc424e"
+    },
+    "/images/listen.jpg": {
+      "path": "/images/listen.jpg",
+      "width": 975,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#7589a4",
+        "#849ab5",
+        "#697b96",
+        "#7e94b1",
+        "#7d92ad"
+      ],
+      "contentDescription": "White wired earbuds connect to a partially visible black smartphone on a pale surface.",
+      "subjectTags": [
+        "earbuds",
+        "headphones",
+        "smartphone",
+        "audio",
+        "listening"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T07:01:47.394Z",
+      "sourceEtag": "ad05309d292ab5f0262a7b2b0e3bbff1"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-28T07:01:47.394Z"
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "title": "Stemsplitter — Free Vocal and Backing Track Splitter",
+  "description": "Use Stemsplitter to separate vocals from a song for free. Hear both tracks at the same point in the song and save each as a WAV file.",
+  "h1": "Stemsplitter: Separate vocals from a song",
+  "heroText": "Stemsplitter separates a song into full-length vocals and instrumental backing so you can rehearse without singing over the original lead. Free use runs on your own device, with no sign-in, no payment and no daily count.",
+  "ctas": [
+    {
+      "label": "Separate my song",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Separate your song",
+      "body": "Choose an audio file you have permission to use.",
+      "items": [
+        {
+          "title": "While it works",
+          "body": "Preparing your tracks. The first run may need a download before separation begins. Follow the progress or cancel if you need your device for something else."
+        },
+        {
+          "title": "When it finishes",
+          "body": "Your tracks are ready. Start with the part you need for your next rehearsal."
+        },
+        {
+          "title": "If the file won't open",
+          "body": "This file couldn't be read. Try a playable copy of the original recording."
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "title": "From song to rehearsal",
+      "body": "Work from the recording you plan to rehearse with. A live version may have an extra count-in or a different ending from the studio version with the same title.",
+      "steps": [
+        {
+          "title": "Pick the recording",
+          "body": "Choose the copy with the complete intro and ending. A song title or web link isn't an audio file, and changing a filename to end in MP3 doesn't convert the recording."
+        },
+        {
+          "title": "Check one cue",
+          "body": "Find your first entrance and preview vocals. Then listen to the backing at the same playhead position. Count the beats from a drum hit or chord change to the first word you need to sing."
+        },
+        {
+          "title": "Save what you'll use",
+          "body": "Each track exports as a playable WAV file. Name the files for the song, version and part so you don't start a rehearsal with the vocal reference when you meant to play the backing."
+        },
+        {
+          "title": "Try your rehearsal setup",
+          "body": "Open the saved backing in the player you'll actually use. Check that it starts at the beginning and that you can hear the count-in or opening cue at a comfortable volume."
+        }
+      ]
+    },
+    {
+      "id": "examples-and-limits",
+      "title": "Will it work for practice?",
+      "body": "Vocal isolation can leave bits of the singer in the backing or take some of the instruments with it. Judge the result by what you need to hear while you sing.",
+      "items": [
+        {
+          "title": "A quiet entrance",
+          "body": "Suppose the first verse starts over just a piano. Listen for the chord before your entrance. If that chord is hard to hear, write down a cue from the original recording before practising the entrance."
+        },
+        {
+          "title": "A crowded chorus",
+          "body": "Backing singers and the lead can overlap in the mix. If a leftover line makes you follow the recorded phrasing instead of your own, practise that line without the track first."
+        },
+        {
+          "title": "A long reverb tail",
+          "body": "Listen after the last word of a phrase. A faint echo may be less distracting than audio artifacts on the next beat. Check whether either one makes you lose your place."
+        },
+        {
+          "title": "A difficult harmony",
+          "body": "For a harmony rehearsal, use the vocal reference to learn where the lead takes a breath. Mark those spots on your lyrics before trying your own part against the accompaniment."
+        },
+        {
+          "title": "A live recording",
+          "body": "Crowd noise, room sound and instruments bleeding into vocal microphones can make the split less distinct. If you need predictable cues, consider using the studio take for practice and the live take as a reference."
+        },
+        {
+          "title": "A light arrangement",
+          "body": "When a voice and one instrument share the same notes, listen for changes in the body of the instrument. Try a held note, not just a strong attack that might hide a gap."
+        },
+        {
+          "title": "A practice track, not a multitrack session",
+          "body": "The instruments stay together in the backing. If the task is to replace the drummer or rebuild the mix from individual instrument tracks, this split isn't the set of files you need."
+        }
+      ]
+    },
+    {
+      "id": "device-fit",
+      "title": "When a device struggles",
+      "body": "A long recording can be harder for a browser to handle than its file size suggests. The [browser audio decoding reference](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData) (read November 28, 2026) notes that this decoding method needs a complete file, not a fragment.",
+      "items": [
+        {
+          "title": "A small file can still be a long song",
+          "body": "Compression makes a file smaller on disk. It doesn't shorten the recording. If the tab closes while working on a long live set, try a copy of one complete song instead."
+        },
+        {
+          "title": "Give the job room",
+          "body": "If other tabs are playing video or editing large files, close what you don't need before retrying. On a phone, try keeping the page in view rather than switching apps mid-job."
+        },
+        {
+          "title": "Describe the point of failure",
+          "body": "If it keeps happening, use the [support form](/contact/) and describe the device, browser and whether you got as far as hearing a result. Leave the recording out of the message."
+        }
+      ]
+    },
+    {
+      "id": "save-differences",
+      "title": "Check the download step",
+      "body": "A preview isn't always a file you can take to rehearsal: [StemSplit](https://stemsplit.io/) required sign-up to download (read November 28, 2026). [LALAL.AI Starter](https://www.lalal.ai/pricing/) excluded result downloads (read November 28, 2026).",
+      "items": [
+        {
+          "title": "An independent tool",
+          "body": "Stemsplitter is an independent site run by its owner. Read [about the tool](/about/) if you want to know how the separated tracks are made."
+        }
+      ]
+    },
+    {
+      "id": "cloud-plans",
+      "title": "Preparing more songs",
+      "body": "Cloud processing is optional. Every paid audio minute sends your input to the site's server. Audio minutes are sold only on paid plans; there is no free cloud trial or credit.",
+      "items": [
+        {
+          "title": "Rehearsal",
+          "body": "$10 a month, 90 audio minutes a month. $5 for the first month for new customers. Sign-in comes with buying through checkout."
+        },
+        {
+          "title": "Rehearsal yearly",
+          "body": "$100 a year, 90 audio minutes a month."
+        },
+        {
+          "title": "Studio",
+          "body": "$20 a month, 230 audio minutes a month."
+        },
+        {
+          "title": "Studio yearly",
+          "body": "$200 a year, 230 audio minutes a month."
+        },
+        {
+          "title": "Allowance used up",
+          "body": "You've used this month's audio minute allowance. You can still split a song using the free option above, or [compare cloud plans](/pricing/) if you need more minutes."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will my original recording change?",
+      "answer": "No. Keep the source file as your reference. The split creates new files rather than writing over the recording you selected. That lets you return to the original mix if you need to check a lyric or a cue later."
+    },
+    {
+      "question": "Can I use this to change the key?",
+      "answer": "No. Stemsplitter doesn't transpose the song. If the original sits too high or too low for your voice, you'll need a recording in a different key or a separate audio editor after you export."
+    },
+    {
+      "question": "Can I use the backing in a public performance?",
+      "answer": "Only if your permission covers that use. Permission to keep or practise with a recording doesn't necessarily cover playing an altered version in public. Review the [terms for using your audio](/terms/) and check the permissions for the recording before you perform or share it."
+    },
+    {
+      "question": "Do I need to keep the two exports together?",
+      "answer": "No. If you're bringing backing to a lesson, you can move just that file to the device you'll use. Keep the vocal reference separately if you'd like to check the original phrasing while you practise at home."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": null,
+    "name": null,
+    "url": null,
+    "applicationCategory": null,
+    "operatingSystem": null,
+    "offers": null,
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Stemsplitter",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "url": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will my original recording change?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Keep the source file as your reference. The split creates new files rather than writing over the recording you selected. That lets you return to the original mix if you need to check a lyric or a cue later."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use this to change the key?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Stemsplitter doesn't transpose the song. If the original sits too high or too low for your voice, you'll need a recording in a different key or a separate audio editor after you export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the backing in a public performance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only if your permission covers that use. Permission to keep or practise with a recording doesn't necessarily cover playing an altered version in public. Review the terms for using your audio and check the permissions for the recording before you perform or share it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to keep the two exports together?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. If you're bringing backing to a lesson, you can move just that file to the device you'll use. Keep the vocal reference separately if you'd like to check the original phrasing while you practise at home."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

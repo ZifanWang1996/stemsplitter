@@ -1,0 +1,52 @@
+{
+  "title": "About Stemsplitter: The Rehearsal Track Splitter",
+  "description": "See how Stemsplitter makes rehearsal tracks, why some vocals can bleed into the backing, and who runs the site.",
+  "h1": "About Stemsplitter",
+  "heroText": "Make a karaoke backing track from a song you already have, so you can rehearse without singing over the lead vocal.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "method",
+      "title": "How splitting works",
+      "body": "The [song splitter](/) reads the audio file you choose and returns full-length vocals and an instrumental track. Audition both at the same point in the song, then save either with a WAV download.",
+      "items": [
+        {
+          "title": "Where it runs",
+          "body": "Free use runs on your own device, with no sign-in and no daily count. Every paid audio minute sends your input to the site's server; there are no free cloud audio minutes."
+        },
+        {
+          "title": "What affects separation quality",
+          "body": "If vocals and instruments overlap in the mix, you may still hear a trace of the singer in the backing."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What it leaves out",
+      "body": "The splitter does not return individual drum, bass or guitar tracks."
+    },
+    {
+      "id": "owner",
+      "title": "Who runs it",
+      "body": "Stemsplitter is an independent site run by its owner. [Contact support](/contact/) to report a result that did not work for your rehearsal."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Stemsplitter",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "About",
+        "item": "https://site.example/about/"
+      }
+    ]
+  }
+}

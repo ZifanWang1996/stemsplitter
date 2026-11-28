@@ -1,0 +1,47 @@
+{
+  "title": "Stemsplitter Terms of Use",
+  "description": "Read the Stemsplitter terms for using songs, paid subscription renewals, cancellation and refund requests.",
+  "h1": "Terms of use",
+  "heroText": "Stemsplitter is an independent site run by its owner. These terms cover the audio you use and what happens when you buy a plan.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "rights",
+      "title": "Rights to your music",
+      "body": "Only process audio you have permission to use. Splitting a song does not give you permission to publish or distribute either output."
+    },
+    {
+      "id": "billing",
+      "title": "Subscriptions and refunds",
+      "body": "Paid plans renew on the schedule shown at checkout unless you cancel before renewal. No paid audio minutes are free, including as a trial or credit.",
+      "items": [
+        {
+          "title": "Charges and limits",
+          "body": "See [plan prices and monthly allowances](/pricing/) before buying, including when an introductory price ends and regular billing begins."
+        },
+        {
+          "title": "Refund requests",
+          "body": "[Contact support about a charge](/contact/) with your receipt reference. A request does not guarantee a refund or limit any refund rights you have by law."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Stemsplitter",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Terms",
+        "item": "https://site.example/terms/"
+      }
+    ]
+  }
+}

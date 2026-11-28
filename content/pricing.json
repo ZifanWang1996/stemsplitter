@@ -1,0 +1,158 @@
+{
+  "title": "Stemsplitter Pricing for Rehearsal Tracks",
+  "description": "Compare Stemsplitter pricing for rehearsals and larger set lists. Choose free device processing or a monthly or yearly paid plan.",
+  "h1": "Stemsplitter pricing for rehearsals",
+  "heroText": "Choose a plan for the songs you prepare, from a single practice track to a full set list.",
+  "ctas": [
+    {
+      "label": "Split a song free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Stemsplitter is an independent site run by its owner.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Free use runs on your own device, with no sign-in and no daily count. No free cloud audio minutes, trials or credits."
+        },
+        {
+          "title": "Rehearsal",
+          "body": "$5 for the first month for new customers. ~~$10/month~~. Then $10 a month. Most popular."
+        },
+        {
+          "title": "Rehearsal",
+          "body": "$8.33/month equivalent. Save 17% against the regular monthly price. Billed $100 yearly."
+        },
+        {
+          "title": "Studio",
+          "body": "$20 a month."
+        },
+        {
+          "title": "Studio",
+          "body": "$16.67/month equivalent. Save 17% against monthly billing. Billed $200 yearly."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare plans",
+      "body": "Every paid audio minute sends your input to the site's server.",
+      "table": {
+        "caption": "Which plan fits your set list?",
+        "columns": [
+          "Free",
+          "Rehearsal",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Best for",
+              "Occasional practice",
+              "Regular rehearsals"
+            ],
+            "recordKey": "best-for",
+            "observedAt": "2026-11-28T04:15:52.415Z"
+          },
+          {
+            "cells": [
+              "Monthly allowance, with monthly or yearly billing",
+              "Not metered",
+              "90 audio minutes a month"
+            ],
+            "recordKey": "monthly-allowance",
+            "observedAt": "2026-11-28T04:15:52.415Z"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28T04:15:52.415Z"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Sign in at checkout."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When does my subscription renew?",
+      "answer": "It renews on the same billing schedule you selected at checkout."
+    },
+    {
+      "question": "Can I cancel before the next charge?",
+      "answer": "Yes. Cancel before your renewal date to stop the next charge. See the [subscription terms](/terms/)."
+    },
+    {
+      "question": "How do I ask for a refund?",
+      "answer": "Send a [billing request](/contact/) with your receipt reference. A request does not guarantee a refund; applicable refund rights still apply."
+    },
+    {
+      "question": "What if I use all my audio minutes?",
+      "answer": "If this month's allowance is used, you can keep splitting songs on your device or choose a plan with more minutes if one is available."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Stemsplitter",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When does my subscription renew?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It renews on the same billing schedule you selected at checkout."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel before the next charge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Cancel before your renewal date to stop the next charge. See the <a href=\"https://site.example/terms/\">subscription terms</a>."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I ask for a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Send a <a href=\"https://site.example/contact/\">billing request</a> with your receipt reference. A request does not guarantee a refund; applicable refund rights still apply."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I use all my audio minutes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If this month's allowance is used, you can keep splitting songs on your device or choose a plan with more minutes if one is available."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

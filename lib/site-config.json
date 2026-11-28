@@ -1,0 +1,754 @@
+{
+  "title": "Stemsplitter — Separate Vocals and Backing Tracks",
+  "description": "Split a song on your device, listen to vocals and backing separately, and save both tracks without signing in.",
+  "brandName": "Stemsplitter",
+  "domain": "stemsplitter.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Stemsplitter — Free Vocal and Backing Track Splitter",
+    "description": "Use Stemsplitter to separate vocals from a song for free. Hear both tracks at the same point in the song and save each as a WAV file.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Split a song",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "606aa18046189ee4232ba7c4757423d5408f055e9f7fe109a7c6d141b15f2aef",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:2a9edc9a3a8a214f5f6662e0dae402f35aef13769847227b504fa20e794ca441",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-11-28"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Stemsplitter Pricing for Rehearsal Tracks",
+    "description": "Compare Stemsplitter pricing for rehearsals and larger set lists. Choose free device processing or a monthly or yearly paid plan.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "b83045a30a8aa956953b152f88bf34806743552ebb7ebd33a54632abee611394",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:61cd9f9d29020adc2eaf2dd223f300bfd101f91f1387bf2d822e93da051f5e59",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-11-28"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "About Stemsplitter: The Rehearsal Track Splitter",
+    "description": "See how Stemsplitter makes rehearsal tracks, why some vocals can bleed into the backing, and who runs the site.",
+    "index": false,
+    "canonical": "/about/",
+    "navLabel": "About",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/about/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "3c0cdd7290559d9275f2d5357da671c8a76c4e3657baabb82d47ee8bd63eef17",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:2a198e4f19472e5111dc3f32050af627f25c1490abe9a3e7270d7007379ade03",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-11-28"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Stemsplitter Support: Contact the Owner",
+    "description": "Use the Stemsplitter support form for song splitting, billing or privacy questions. Find out what to include in your message.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact support",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "10b981fec3208dede72446aa16d901ddaf3cad0f4b9b7521197a7cfd88adac98",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:8229a57fd104a0f4f7656204769bcd80b83e9309e3d7c37c18023e60146fd94b",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-11-28"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Stemsplitter Privacy and Your Audio",
+    "description": "Find out where Stemsplitter processes your song, what sign-in is for, and how to make a privacy request.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "1ea0b4c9cef70ab88cd6bf705c89d5a8341ada52c47fc7b9db12504535a59cc6",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:48bef287c7a0580c3e9104985af5cf890de565192f41c66038b8338e516ff2e4",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-11-28"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Stemsplitter Terms of Use",
+    "description": "Read the Stemsplitter terms for using songs, paid subscription renewals, cancellation and refund requests.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "18eeeba00b2c433e3231538d69ac8f1ad8a9ce21c70fcf3f8f8e6fd11e5f2bb6",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:68112356b37ecff172dcdf3bec948020697951165190db0fd2f450f2abb27bbe",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-11-28"
+  }
+],
+  "nav": [
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  },
+  {
+    "label": "Split a song",
+    "href": "/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#f1a6bb",
+  "surface": "#fffafd",
+  "text": "#29161f",
+  "accent": "#85113d",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "sectionSequence": [],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [],
+  "typeScale": 1.33,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#f1a6bb",
+    "surface": "#fffafd",
+    "text": "#29161f",
+    "accent": "#85113d",
+    "secondary": "#853211",
+    "gradient": {
+      "angle": 150,
+      "from": "#e494ac",
+      "to": "#d17995"
+    },
+    "font": "'Public Sans', Arial, sans-serif",
+    "headingFont": "'Chivo', Arial, sans-serif"
+  },
+  "variantDefaults": {},
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1.1,
+      "section": 1.2
+    },
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.9,
+      "distance": 0.8,
+      "ease": "ease-out"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your backing keeps the count-in",
+    "lede": "Separate vocals from your recording and take the full backing track to rehearsal."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "hero",
+            "span": 5
+          },
+          {
+            "type": "tool",
+            "variant": "同拍切入：真实两轨共用一条垂直定位线",
+            "source": "tool",
+            "span": 7,
+            "capability": "separate-song"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "source": "workflow"
+      },
+      {
+        "type": "group",
+        "children": [
+          {
+            "type": "prose",
+            "source": "examples-and-limits"
+          },
+          {
+            "type": "prose",
+            "source": "device-fit"
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "source": "save-differences"
+      },
+      {
+        "type": "prose",
+        "source": "cloud-plans"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "cards",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "source": "comparison"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/about/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "steps",
+          "source": "method"
+        },
+        {
+          "type": "prose",
+          "source": "scope"
+        },
+        {
+          "type": "prose",
+          "source": "owner"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "variant": "工作联系表单 form data-shipsite-contact 与原位发送状态",
+          "source": "message"
+        },
+        {
+          "type": "prose",
+          "source": "scope"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "audio"
+        },
+        {
+          "type": "prose",
+          "source": "account"
+        },
+        {
+          "type": "prose",
+          "source": "requests"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "rights"
+        },
+        {
+          "type": "prose",
+          "source": "billing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "hero",
+              "span": 5
+            },
+            {
+              "type": "tool",
+              "variant": "同拍切入：真实两轨共用一条垂直定位线",
+              "source": "tool",
+              "span": 7,
+              "capability": "separate-song"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "source": "workflow"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "prose",
+              "source": "examples-and-limits"
+            },
+            {
+              "type": "prose",
+              "source": "device-fit"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "source": "save-differences"
+        },
+        {
+          "type": "prose",
+          "source": "cloud-plans"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "separate-song",
+    "title": "Separate your song",
+    "jtbd": "Separate a user-selected song into full-length vocals and instrumental backing, let the listener audition each at the same playhead, and export each as a playable WAV file.",
+    "inputs": [
+      {
+        "id": "song",
+        "kind": "file",
+        "label": "Choose file",
+        "required": true,
+        "typical": {
+          "kind": "song",
+          "profile": "Complete three-minute stereo vocal recording, 192 kbps MP3 around 4.3 MB or PCM WAV."
+        }
+      }
+    ],
+    "output": {
+      "label": "Your tracks are ready",
+      "description": "Full-length aligned PCM WAVs: keep the vocal stem and sum drums, bass and other. Fetch about 84 MB of redistributable HTDemucs weights after start; show actual bytes, chunks and WAV writing. CPU WASM"
+    },
+    "acceptance": [
+      {
+        "id": "hear-and-keep",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Your tracks are ready"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool-output]",
+            "attr": "data-state",
+            "value": "ready",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "click",
+            "target": "Play"
+          },
+          {
+            "do": "expect-audio"
+          },
+          {
+            "do": "click",
+            "target": "Pause"
+          },
+          {
+            "do": "select",
+            "target": "#listen-track",
+            "value": "backing"
+          },
+          {
+            "do": "download",
+            "target": "Export instrumental WAV",
+            "type": "wav",
+            "minSeconds": 3.99
+          },
+          {
+            "do": "download",
+            "target": "Export vocals WAV",
+            "type": "wav",
+            "minSeconds": 3.99
+          }
+        ],
+        "files": {
+          "song": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Free separation runs locally; only app and licensed weights are fetched. Paid cloud submissions are explicit and separate."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Separate a user-selected song into full-length vocals and instrumental backing, let the listener audition each at the same playhead, and export each as a playable WAV file."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "a06419b28b69d4740818023e730477bb589f9dd4f15dfb0fcbe553123e69a42d",
+  "assetPlan": [
+  {
+    "path": "/images/entrance.jpg",
+    "subject": "Singer at microphone",
+    "purpose": "",
+    "alt": "Singer at a microphone",
+    "source": "https://images.pexels.com/photos/5650688/pexels-photo-5650688.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/young-woman-singing-in-microphone-with-band-5650688/",
+    "license": "pexels-license",
+    "attribution": "cottonbro studio via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Wide rose duotone crop below headline, below tool on phones"
+  },
+  {
+    "path": "/images/chord.jpg",
+    "subject": "Hands playing a chord",
+    "purpose": "",
+    "alt": "Hands playing piano keys",
+    "source": "https://images.pexels.com/photos/221569/pexels-photo-221569.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/grayscale-photo-of-person-playing-piano-221569/",
+    "license": "pexels-license",
+    "attribution": "Pixabay via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "workflow",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Crop close to hands across the keyboard"
+  },
+  {
+    "path": "/images/chorus.jpg",
+    "subject": "Group singing",
+    "purpose": "",
+    "alt": "Choir singing together",
+    "source": "https://images.pexels.com/photos/6193912/pexels-photo-6193912.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/choral-practise-in-a-studio-6193912/",
+    "license": "pexels-license",
+    "attribution": "Thirdman via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "examples-and-limits",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Broad composition preserving the group"
+  },
+  {
+    "path": "/images/listen.jpg",
+    "subject": "Listener with phone and headphones",
+    "purpose": "",
+    "alt": "Listening on headphones with a phone",
+    "source": "https://images.pexels.com/photos/14788073/pexels-photo-14788073.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-close-up-shot-of-wired-earphones-plugged-in-a-smartphone-14788073/",
+    "license": "pexels-license",
+    "attribution": "Thijs Lintermans via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "device-fit",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Crop around hands and ear without cropping the device"
+  },
+  {
+    "path": "/images/entities/best-for.svg",
+    "subject": "Best for",
+    "purpose": "",
+    "alt": "Best for",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "best-for",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/monthly-allowance.svg",
+    "subject": "Monthly allowance, with monthly or yearly billing",
+    "purpose": "",
+    "alt": "Monthly allowance, with monthly or yearly billing",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "monthly-allowance",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#f1a6bb;--surface:#fffafd;--text:#29161f;--accent:#85113d;--step:8px}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:18px/1.55 'Public Sans',Arial,sans-serif}.wrap{max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}h1,h2,h3,.lead{text-wrap:balance;font-family:Chivo,Arial,sans-serif}h1{font-size:clamp(40px,5vw,72px);line-height:1.02;letter-spacing:-.045em}h2{font-size:32px}p,li{max-width:72ch;text-wrap:pretty}.tool{background:var(--surface);padding:clamp(16px,3vw,40px);border-radius:16px}.primary,.secondary{font:inherit;font-weight:700;min-height:48px;padding:8px 24px;border-radius:6px;border:2px solid var(--accent)}.primary{color:white;background:var(--accent)}.secondary{background:var(--surface);color:var(--accent)}.primary:hover{background:#69082d}.secondary:hover{background:#efd1db}.primary:active,.secondary:active{background:#510623;color:white;transform:translateY(2px)}button:disabled,.primary[aria-disabled=true]{background:#e5b8c8;color:#502335;border-color:#ac7489}.drop{border:2px dashed #80566a;padding:24px}.drop.drag-over{border-style:solid;background:#f8dce5}input,select,textarea{font:inherit;color:var(--text);border:2px solid #765364;border-radius:6px;min-height:44px}input[type=range]{accent-color:var(--accent)}:focus-visible{outline:3px solid var(--text);outline-offset:4px}.result{animation:arrive .16s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(4px)}}@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "separate-song"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&display=swap"],
+  "ogImage": "/images/entrance.jpg",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Rehearsal",
+    "links": [
+      {
+        "label": "Split a song",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Stemsplitter",
+    "links": [
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Contact support",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      }
+    ]
+  }
+],
+  "footerNote": "Use recordings you have permission to separate."
+}

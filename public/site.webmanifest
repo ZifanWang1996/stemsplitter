@@ -1,0 +1,16 @@
+{
+  "name": "Stemsplitter",
+  "short_name": "Stemsplitter",
+  "description": "Split a song on your device, listen to vocals and backing separately, and save both tracks without signing in.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f1a6bb",
+  "theme_color": "#f1a6bb",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
