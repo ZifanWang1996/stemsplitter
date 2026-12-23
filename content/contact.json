@@ -1,0 +1,51 @@
+{
+  "title": "Stemsplitter Support: Contact the Owner",
+  "description": "Use the Stemsplitter support form for song splitting, billing or privacy questions. Find out what to include in your message.",
+  "h1": "Contact support",
+  "heroText": "Use the form on this page to tell us what happened. Stemsplitter is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "message",
+      "title": "What to include",
+      "body": "Include a reply address and leave out passwords, card details and copies of the song.",
+      "items": [
+        {
+          "title": "Splitting or playback",
+          "body": "Tell us your device and browser, the file type, which output you checked and what you expected to hear. If the model download stalled, include the message you saw."
+        },
+        {
+          "title": "Billing",
+          "body": "Include your receipt reference and charge date, and tell us which [plan](/pricing/) the question is about."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say what information your request covers. See [privacy and your audio](/privacy/) for the difference between free and paid processing."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What support covers",
+      "body": "Support can look into how the splitter handled your song, but cannot clear music rights or restore files you deleted from your device."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Stemsplitter",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Contact support",
+        "item": "https://site.example/contact/"
+      }
+    ]
+  }
+}
