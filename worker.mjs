@@ -1,4 +1,16 @@
+import { collectEvent } from "./backend/events.mjs";
 import { contact } from "./backend/contact.mjs";
+
+const measurementHosts = [
+  "https://*.google-analytics.com", "https://*.analytics.google.com",
+  "https://*.googletagmanager.com", "https://www.google.com", "https://*.clarity.ms",
+  "https://cloudflareinsights.com", "https://static.cloudflareinsights.com",
+  "https://plausible.shipsolo.io",
+];
+
+export function withMeasurementHosts(directive) {
+  return [...new Set([...directive.split(/\s+/), ...measurementHosts])].join(" ");
+}
 
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -131,7 +143,9 @@ export default {
       if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(null, { status: httpsRedirectStatus(request.method), headers });
     }
-    const response = new URL(request.url).pathname === "/api/_site/contact"
+    const response = url.pathname === "/api/_site/events"
+      ? await collectEvent(request, env)
+      : url.pathname === "/api/_site/contact"
       ? await contact(request, env)
       : await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
@@ -158,7 +172,7 @@ export default {
     if (env.SHIPSITE_ENVIRONMENT === "production" && isHtml) {
       // The separator and its model use same-origin assets and blob workers.
       // Analytics sends events to Plausible and Google's regional collectors.
-      const connectSrc = "connect-src 'self' blob: https://plausible.shipsolo.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
+      const connectSrc = withMeasurementHosts("connect-src 'self' blob:");
       headers.set("Content-Security-Policy", `${headers.get("Content-Security-Policy")}; ${connectSrc}`);
     }
     const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? "").toLowerCase() === "enforce";
@@ -170,7 +184,7 @@ export default {
       const hashes = manifest?.routes?.[routeKey];
       if (Array.isArray(hashes)) {
         const hosts = Array.isArray(manifest.hosts) ? manifest.hosts : [];
-        const scriptSrc = ["script-src 'self' 'wasm-unsafe-eval' blob:", ...hosts, ...hashes.map((hash) => `'${hash}'`)].join(" ");
+        const scriptSrc = withMeasurementHosts(["script-src 'self' 'wasm-unsafe-eval' blob:", ...hosts, ...hashes.map((hash) => `'${hash}'`)].join(" "));
         headers.set("Content-Security-Policy", `${headers.get("Content-Security-Policy")}; ${scriptSrc}; worker-src 'self' blob:`);
       } else if (manifest) {
         console.warn(`csp-route-unmapped:${routeKey} — withholding script-src (fail-open)`);

@@ -775,6 +775,7 @@
   "analyticsTags": {
     "ga4": "G-6HB426LZ64",
     "clarity": "zpbug71frt",
+    "cloudflare": "120e4f492b71413591a08598e9d7abb3",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "stemsplittertool.com"
