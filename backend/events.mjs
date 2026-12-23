@@ -42,7 +42,7 @@ export async function collectEvent(request, env) {
     return reply(400, { error: 'invalid_event' });
   }
   const { name, path, props: rawProps, sid: rawSid } = event ?? {};
-  if (typeof name !== 'string' || !/^[a-z][a-z0-9_]{1,39}$/.test(name) || ['purchase', 'refund', 'checkout_completed'].includes(name) || typeof path !== 'string' || !/^\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]*$/i.test(path) || path.length > 180) return reply(400, { error: 'invalid_event' });
+  if (typeof name !== 'string' || !/^[a-z][a-z0-9_]{1,39}$/.test(name) || ['purchase', 'refund', 'paid_task', 'checkout_started', 'checkout_completed', 'checkout_expired', 'payment_failed'].includes(name) || typeof path !== 'string' || !/^\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]*$/i.test(path) || path.length > 180) return reply(400, { error: 'invalid_event' });
   const sid = mode === 'session' && typeof rawSid === 'string' && /^[0-9a-f]{16}$/.test(rawSid) ? rawSid : null;
   if (mode === 'session' && !sid) return reply(400, { error: 'invalid_session' });
   const input = rawProps && typeof rawProps === 'object' && !Array.isArray(rawProps) ? rawProps : {};
