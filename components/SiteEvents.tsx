@@ -70,7 +70,14 @@ function watch(): void {
   }, true);
   document.addEventListener("drop", e => { if (e.dataTransfer?.files.length) selected(e); }, true);
   function action(e: Event) {
-    const root = rootOf(e);
+    let root = rootOf(e);
+    // Switching previews is local: leave any real run in the frame alone.
+    // Only trying a sample in the editor changes the task's provenance.
+    if (e.target instanceof Element && e.target.closest("[data-shipsite-results]")) {
+      if (!e.target.closest("[data-shipsite-try]")) return;
+      const frames = e.target.closest(".ss-hero")?.querySelectorAll(TOOL_FRAME);
+      if (!root && frames?.length === 1) root = frames[0];
+    }
     if (!root) return;
     selecting.delete(root);
     const button = e.target instanceof Element ? e.target.closest("button,[role=button]") : null;
@@ -134,7 +141,7 @@ function watch(): void {
     const control = target?.closest?.("[data-shipsite-export], [data-tool-download], a[download]");
     if (!control) return;
     const root = rootOf(event);
-    if (control.closest(example) || (root && sampling.has(root))) return;
+    if (control.closest(example) || (root && (sampling.has(root) || root.hasAttribute("data-shipsite-manual-tasks")))) return;
     const format = control.getAttribute("data-shipsite-export") || control.getAttribute("data-tool-download") || "";
     trackSeen("export", /^[a-z0-9][a-z0-9_.-]{0,19}$/i.test(format) ? { format } : {});
   }, true);

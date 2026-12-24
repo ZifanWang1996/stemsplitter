@@ -51,6 +51,9 @@ export async function collectEvent(request, env) {
     if ((tokenFields.has(key) || (name === 'page_view' && campaignFields.includes(key))) && typeof value === 'string' && /^[a-z0-9][a-z0-9_. -]{0,63}$/i.test(value)) props[key] = value;
     if (numberFields.has(key) && Number.isFinite(value) && value >= 0) props[key] = value;
   }
+  // Studio counts arrivals from the kit's first page_view in this tab.
+  if (name === 'page_view' && input.entrance === true) props.entrance = true;
+  if (name === 'page_view' && typeof input.site_version_id === 'string' && /^ver_[a-z0-9-]{1,59}$/i.test(input.site_version_id)) props.site_version_id = input.site_version_id;
   if (request.headers.has('x-shipsite-qa-visit') || marked(request.headers.get('x-shipsite-probe')) || ['probe', 'synthetic', 'test', 'self_test', 'own_or_test', 'ownOrTest', 'qa_probe', 'is_test'].some((key) => marked(input[key])) || /^(test|sandbox)$/i.test(String(input.mode)) || /^(probe|smoke|deploy_probe)_/.test(name)) props.probe = 1;
   const id = 'evt_' + Array.from(crypto.getRandomValues(new Uint8Array(8)), (byte) => byte.toString(16).padStart(2, '0')).join('');
   try {
