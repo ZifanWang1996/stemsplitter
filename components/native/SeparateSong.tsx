@@ -1,11 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from 'react';
+import { automated, mayReport, track as reportEvent } from '../../lib/shipsite-events';
 import type { UiStrings } from '../../lib/ui-strings';
 import { clock, envelope, stemRate, wav, type Stereo } from './stem-audio';
 
 type Track = 'original' | 'vocals' | 'backing';
 type Result = { urls: Record<Track, string>; vocals: number[]; backing: number[] };
+function measure(name: 'file_ready' | 'task_start' | 'task_complete' | 'export', lane?: 'vocals' | 'backing') {
+  try {
+    if (!automated() && mayReport()) reportEvent(name, { tool: 'separate-song', ...(lane ? { track: lane } : {}) });
+  } catch { /* Measurement must not interrupt local processing. */ }
+}
+
 type Job = { worker?: Worker; watchdog?: number };
 type Stage = 'decode' | 'loading' | 'separating' | 'finishing';
 type Windows = { completed: number; total: number; secondsLeft?: number };
@@ -57,6 +64,8 @@ export function SeparateSong({ t }: { t: UiStrings }) {
     setWorking(false);
   };
 
+  const example = useRef<File | null>(null);
+
   async function choose(song?: File) {
     if (!song) return;
     const selected = ++selection.current;
@@ -76,6 +85,7 @@ export function SeparateSong({ t }: { t: UiStrings }) {
       if (selection.current !== selected) return;
       decoded.current = buffer;
       setFile(song); setDuration(buffer.duration);
+      if (song !== example.current) measure('file_ready');
     } catch {
       if (selection.current === selected) setError(t.invalid);
     } finally {
@@ -91,7 +101,7 @@ export function SeparateSong({ t }: { t: UiStrings }) {
       const response = await fetch('/examples/lets-go-fishin.wav');
       if (!response.ok) throw new Error();
       const recording = new File([await response.blob()], 'Lets-Go-Fishin-excerpt.wav', { type: 'audio/wav' });
-      if (selection.current === selected) await choose(recording);
+      if (selection.current === selected) { example.current = recording; await choose(recording); }
     } catch {
       if (selection.current === selected) { setReading(false); setError(t.exampleFailed); }
     }
@@ -143,6 +153,7 @@ export function SeparateSong({ t }: { t: UiStrings }) {
             vocals: envelope(data.vocals), backing: envelope(data.backing),
           };
           setTrack('vocals'); setPosition(0); setResult(next); stop();
+          if (file !== example.current) measure('task_complete');
         } catch {
           urls.current.forEach(url => URL.revokeObjectURL(url));
           urls.current = [];
@@ -152,6 +163,7 @@ export function SeparateSong({ t }: { t: UiStrings }) {
       const left = buffer.getChannelData(0).slice();
       const right = buffer.getChannelData(buffer.numberOfChannels > 1 ? 1 : 0).slice();
       worker.postMessage({ left, right }, [left.buffer, right.buffer]);
+      if (file !== example.current) measure('task_start');
     } catch { failed(); }
   }
 
@@ -185,7 +197,7 @@ export function SeparateSong({ t }: { t: UiStrings }) {
     setPosition(next);
   }
 
-  return <section className="stem-card" data-capability="separate-song" data-operation="tool-spec" data-state={working ? 'working' : result ? 'success' : error ? 'error' : 'idle'} aria-labelledby="stem-title">
+  return <section className="stem-card" data-shipsite-manual-tasks data-capability="separate-song" data-operation="tool-spec" data-state={working ? 'working' : result ? 'success' : error ? 'error' : 'idle'} aria-labelledby="stem-title">
     <h2 id="stem-title">{t.toolTitle}</h2>
     {!file && <p className="stem-hint">{t.toolHint}</p>}
     <form onSubmit={event => { event.preventDefault(); start(); }}>
