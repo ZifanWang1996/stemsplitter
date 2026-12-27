@@ -1,7 +1,7 @@
 import config from '../lib/site-config.json';
 
 const limit = new Map();
-const tokenFields = new Set(['tool', 'tool_id', 'format', 'input_format', 'output_format', 'track', 'source', 'plan', 'offer_id', 'variant', 'moment', 'sample_code', 'event_source', 'cta', 'action']);
+const tokenFields = new Set(['tool', 'tool_id', 'format', 'input_format', 'output_format', 'source', 'plan', 'offer_id', 'variant', 'moment', 'sample_code', 'event_source', 'cta', 'action']);
 const numberFields = new Set(['duration', 'duration_ms', 'duration_seconds', 'elapsed_ms', 'input_count', 'count', 'file_size', 'size_bytes']);
 const campaignFields = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
 const marked = (value) => value === true || value === 1 || /^(true|1)$/i.test(String(value).trim());
@@ -47,6 +47,10 @@ export async function collectEvent(request, env) {
   if (mode === 'session' && !sid) return reply(400, { error: 'invalid_session' });
   const input = rawProps && typeof rawProps === 'object' && !Array.isArray(rawProps) ? rawProps : {};
   const props = {};
+  if (name === 'export' && (input.track === 'vocals' || input.track === 'backing')) props.track = input.track;
+  if (typeof input.site_version_id === 'string' && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(input.site_version_id)) {
+    props.site_version_id = input.site_version_id;
+  }
   for (const [key, value] of Object.entries(input)) {
     if ((tokenFields.has(key) || (name === 'page_view' && campaignFields.includes(key))) && typeof value === 'string' && /^[a-z0-9][a-z0-9_. -]{0,63}$/i.test(value)) props[key] = value;
     if (numberFields.has(key) && Number.isFinite(value) && value >= 0) props[key] = value;
