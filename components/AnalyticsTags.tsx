@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import siteConfig from "../lib/site-config.json";
+import { mayReport } from "../lib/shipsite-events";
 
 type TagConfig = {
   ga4?: string;
@@ -15,7 +16,7 @@ type Clarity = ((...args: unknown[]) => void) & { q?: IArguments[] };
 
 export default function AnalyticsTags() {
   useEffect(() => {
-    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
+    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production" || !mayReport() || (window as Window & { __shipsiteConsent?: boolean }).__shipsiteConsent === false) return;
     const tags: TagConfig | undefined = siteConfig.analyticsTags;
     if (!tags) return;
 

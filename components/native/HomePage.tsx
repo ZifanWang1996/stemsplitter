@@ -3,6 +3,7 @@ import { uiStringsFor } from '../../lib/ui-strings';
 import type { NativeRouteProps } from './registry';
 import { renderCopy } from './render-copy';
 import { SeparateSong } from './SeparateSong';
+import { SiteEvents } from '../SiteEvents';
 
 export function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
@@ -10,6 +11,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
   const lead = introEnd === -1 ? content.heroText : content.heroText.slice(0, introEnd + 1);
   const note = introEnd === -1 ? '' : content.heroText.slice(introEnd + 2);
   return <>
+    <SiteEvents />
     <SiteHeader config={config} />
     <main id="main">
       <div className="wrap rehearsal-entrance">

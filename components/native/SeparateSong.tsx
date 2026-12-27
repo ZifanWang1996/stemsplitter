@@ -9,7 +9,7 @@ type Track = 'original' | 'vocals' | 'backing';
 type Result = { urls: Record<Track, string>; vocals: number[]; backing: number[] };
 function measure(name: 'file_ready' | 'task_start' | 'task_complete' | 'export', lane?: 'vocals' | 'backing') {
   try {
-    if (!automated() && mayReport()) reportEvent(name, { tool: 'separate-song', ...(lane ? { track: lane } : {}) });
+    if (!automated() && mayReport()) reportEvent(name, { tool: 'separate-song', ...(lane ? { track: lane, variant: lane } : {}) });
   } catch { /* Measurement must not interrupt local processing. */ }
 }
 
@@ -238,7 +238,7 @@ export function SeparateSong({ t }: { t: UiStrings }) {
       {result && <>
         <h3>{t.ready}</h3>
         {(['vocals', 'backing'] as const).map(lane => <div key={lane} className="stem-lane" data-audition={track === lane}>
-          <div className="stem-lane-label"><strong>{t[lane]}</strong><a className="quiet" href={result.urls[lane]} download={`${file?.name.replace(/\.[^.]+$/, '')}-${lane}.wav`}>{lane === 'vocals' ? t.exportVocals : t.exportBacking}</a></div>
+          <div className="stem-lane-label"><strong>{t[lane]}</strong><a className="quiet" href={result.urls[lane]} onClick={() => { if (file && file !== example.current) measure('export', lane); }} download={`${file?.name.replace(/\.[^.]+$/, '')}-${lane}.wav`}>{lane === 'vocals' ? t.exportVocals : t.exportBacking}</a></div>
           <Wave levels={result[lane]} fraction={Math.min(1, position / duration)} />
         </div>)}
         <label className="stem-position"><span>{t.position}</span><output>{clock(position)} / {clock(duration)}</output>

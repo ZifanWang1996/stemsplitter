@@ -1,4 +1,8 @@
 @import "tailwindcss";
+@import "@fontsource/public-sans/400.css";
+@import "@fontsource/public-sans/700.css";
+@import "@fontsource/chivo/400.css";
+@import "@fontsource/chivo/700.css";
 
 :root {
   --background: #fffafd;
