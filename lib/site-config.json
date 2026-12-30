@@ -770,7 +770,8 @@
     "deferred": [
       "google_sign_in",
       "live_payment_keys"
-    ]
+    ],
+    "reviewPricing": true
   },
   "analyticsTags": {
     "ga4": "G-6HB426LZ64",
