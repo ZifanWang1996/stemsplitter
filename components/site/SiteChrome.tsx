@@ -1,5 +1,8 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+import { SiteEvents } from '../SiteEvents';
+import { privacySignal } from '../../lib/shipsite-events';
 import { usePathname } from 'next/navigation';
 import type { SiteConfig } from '../../lib/site-config';
 
@@ -7,6 +10,18 @@ function normalizeRoutePath(path: string) {
   return path.replace(/\/+$/, '') || '/';
 }
 import { uiStringsFor } from '../../lib/ui-strings';
+
+// Homepage preferences persist a choice and reload. Never infer consent from a visit.
+function ConsentedHomeEvents() {
+  const [allowed, setAllowed] = useState(false);
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_BUILD_ENV !== 'production' || privacySignal()) return;
+    try {
+      setAllowed(window.localStorage.getItem('stem-analytics-choice') === 'allow');
+    } catch { /* Unavailable preferences leave optional measurement off. */ }
+  }, []);
+  return allowed ? <SiteEvents /> : null;
+}
 
 function Brand({ config }: { config: SiteConfig }) {
   return <a className="site-brand" href="/">
@@ -22,6 +37,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const links = config.nav ?? [];
   const action = links.find(link => normalizeRoutePath(link.href) === '/');
   return <>
+    {pathname === '/' && <ConsentedHomeEvents />}
     <a className="site-skip" href="#main">{t.skip}</a>
     <header className="site-header">
       <div className="wrap header-row">
