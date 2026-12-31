@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from 'react';
+import { track } from '../../lib/shipsite-events';
 import type { UiStrings } from '../../lib/ui-strings';
 import { clock, envelope, stemRate, wav, type Stereo } from './stem-audio';
 
 type Track = 'original' | 'vocals' | 'backing';
-type Result = { urls: Record<Track, string>; vocals: number[]; backing: number[] };
-type Job = { worker?: Worker; watchdog?: number };
+type Result = { exports: Record<'vocals' | 'backing', Blob>; urls: Record<Track, string>; vocals: number[]; backing: number[] };
+type Job = { worker?: Worker; watchdog?: number; loading: boolean };
+const tool = { tool_id: 'separate-song' } as const;
 type Stage = 'decode' | 'loading' | 'separating' | 'finishing';
 type Windows = { completed: number; total: number; secondsLeft?: number };
 type WorkMessage = { type: 'progress'; stage: Exclude<Stage, 'decode'>; value: number; windows?: Windows } | { type: 'done'; vocals: Stereo; backing: Stereo } | { type: 'heartbeat' } | { type: 'error'; stage: Stage; detail: string };
@@ -26,6 +28,7 @@ export function SeparateSong({ t }: { t: UiStrings }) {
   const audio = useRef<HTMLAudioElement>(null);
   const job = useRef<Job | null>(null);
   const selection = useRef(0);
+  const sample = useRef(false);
   const decoded = useRef<AudioBuffer | null>(null);
   const urls = useRef<string[]>([]);
   const [file, setFile] = useState<File | null>(null);
@@ -38,7 +41,7 @@ export function SeparateSong({ t }: { t: UiStrings }) {
   const [progress, setProgress] = useState(0);
   const [windows, setWindows] = useState<Windows>();
   const [result, setResult] = useState<Result | null>(null);
-  const [track, setTrack] = useState<Track>('vocals');
+  const [audition, setTrack] = useState<Track>('vocals');
   const [position, setPosition] = useState(0);
   const [playing, setPlaying] = useState(false);
 
@@ -57,16 +60,11 @@ export function SeparateSong({ t }: { t: UiStrings }) {
     setWorking(false);
   };
 
-  async function choose(song?: File) {
+  async function choose(song?: File, isSample = false) {
     if (!song) return;
     const selected = ++selection.current;
     stop();
-    audio.current?.pause();
-    urls.current.forEach(url => URL.revokeObjectURL(url));
-    urls.current = [];
-    decoded.current = null;
-    setResult(null); setPosition(0); setPlaying(false); setFile(null);
-    setDuration(0); setError(''); setReading(true);
+    setError(''); setReading(true);
     let context: AudioContext | undefined;
     try {
       if (!/\.(?:mp3|wav)$/i.test(song.name)) throw new Error();
@@ -74,7 +72,13 @@ export function SeparateSong({ t }: { t: UiStrings }) {
       const buffer = await context.decodeAudioData(await song.arrayBuffer());
       if (!buffer.length || buffer.numberOfChannels > 2 || buffer.sampleRate !== stemRate) throw new Error();
       if (selection.current !== selected) return;
+      audio.current?.pause();
+      urls.current.forEach(url => URL.revokeObjectURL(url));
+      urls.current = [];
+      setResult(null); setPosition(0); setPlaying(false);
+      sample.current = isSample;
       decoded.current = buffer;
+      if (!isSample) track('file_ready', tool);
       setFile(song); setDuration(buffer.duration);
     } catch {
       if (selection.current === selected) setError(t.invalid);
@@ -91,7 +95,7 @@ export function SeparateSong({ t }: { t: UiStrings }) {
       const response = await fetch('/examples/lets-go-fishin.wav');
       if (!response.ok) throw new Error();
       const recording = new File([await response.blob()], 'Lets-Go-Fishin-excerpt.wav', { type: 'audio/wav' });
-      if (selection.current === selected) await choose(recording);
+      if (selection.current === selected) await choose(recording, true);
     } catch {
       if (selection.current === selected) { setReading(false); setError(t.exampleFailed); }
     }
@@ -101,32 +105,33 @@ export function SeparateSong({ t }: { t: UiStrings }) {
     if (job.current || reading || result) return;
     const buffer = decoded.current;
     if (!file || !buffer) { picker.current?.focus(); return; }
-    const current: Job = {};
+    const current: Job = { loading: true };
     job.current = current;
     setError(''); setProgress(0); setWindows(undefined); setStage('loading'); setWorking(true);
-    const failed = () => {
+    const failed = (loading = false) => {
       if (job.current !== current) return;
-      stop(); setError(t.failed);
+      stop(); setError(loading ? 'The audio separation engine could not load. Check your connection and try again.' : t.failed);
     };
     // A killed worker does not always dispatch error. Bound silence, not total
     // song length: healthy jobs renew the timer on actual worker messages.
     const watch = () => {
       window.clearTimeout(current.watchdog);
-      current.watchdog = window.setTimeout(failed, 180_000);
+      current.watchdog = window.setTimeout(() => failed(current.loading), 180_000);
     };
     try {
       watch();
       const worker = new Worker('/runtime/htdemucs/separate.js');
       current.worker = worker;
-      worker.onerror = failed;
-      worker.onmessageerror = failed;
+      worker.onerror = () => failed(current.loading);
+      worker.onmessageerror = () => failed();
       worker.onmessage = ({ data }: MessageEvent<WorkMessage>) => {
         if (job.current !== current) return;
         if (data.type === 'heartbeat') { watch(); return; }
-        if (data.type === 'error') { console.warn('Separation failed during', data.stage, data.detail); failed(); return; }
+        if (data.type === 'error') { console.warn('Separation failed during', data.stage, data.detail); failed(data.stage === 'loading'); return; }
         if (data.type === 'progress') {
           watch();
           setProgress(previous => Math.max(previous, Math.round(data.value * 100)));
+          current.loading = data.stage === 'loading';
           setStage(data.stage);
           if (data.windows) setWindows(data.windows);
           return;
@@ -138,11 +143,13 @@ export function SeparateSong({ t }: { t: UiStrings }) {
             urls.current.push(url);
             return url;
           };
+          const exports = { vocals: wav(data.vocals), backing: wav(data.backing) };
           const next = {
-            urls: { original: objectUrl(file), vocals: objectUrl(wav(data.vocals)), backing: objectUrl(wav(data.backing)) },
+            exports, urls: { original: objectUrl(file), vocals: objectUrl(exports.vocals), backing: objectUrl(exports.backing) },
             vocals: envelope(data.vocals), backing: envelope(data.backing),
           };
           setTrack('vocals'); setPosition(0); setResult(next); stop();
+          if (!sample.current) track('task_complete', tool);
         } catch {
           urls.current.forEach(url => URL.revokeObjectURL(url));
           urls.current = [];
@@ -152,7 +159,29 @@ export function SeparateSong({ t }: { t: UiStrings }) {
       const left = buffer.getChannelData(0).slice();
       const right = buffer.getChannelData(buffer.numberOfChannels > 1 ? 1 : 0).slice();
       worker.postMessage({ left, right }, [left.buffer, right.buffer]);
-    } catch { failed(); }
+      if (!sample.current) track('task_start', tool);
+    } catch { failed(!current.worker); }
+  }
+
+  async function download(lane: 'vocals' | 'backing') {
+    if (!result || !file) return;
+    const selected = selection.current;
+    setError('');
+    try {
+      // WAV encoding already succeeded when the result was committed. Check the
+      // prepared artifact before handing it to the browser's download manager.
+      const blob = result.exports[lane];
+      const header = new DataView(await blob.slice(0, 44).arrayBuffer());
+      if (header.byteLength !== 44 || header.getUint32(40, true) === 0) throw new Error('Empty WAV');
+      if (selection.current !== selected) return;
+      const link = document.createElement('a');
+      link.href = result.urls[lane];
+      link.download = `${file.name.replace(/\.[^.]+$/, '')}-${lane}.wav`;
+      link.click();
+      if (!sample.current) track('export', { ...tool, format: 'wav', track: lane, variant: lane });
+    } catch {
+      if (selection.current === selected) setError('The WAV download could not start. Try exporting this track again.');
+    }
   }
 
   function resume(player: HTMLAudioElement) {
@@ -163,7 +192,7 @@ export function SeparateSong({ t }: { t: UiStrings }) {
 
   function selectTrack(next: Track) {
     const player = audio.current;
-    if (!player || !result || track === next) return;
+    if (!player || !result || audition === next) return;
     const offset = player.readyState ? player.currentTime : position;
     const keepPlaying = !player.paused;
     player.pause();
@@ -185,7 +214,7 @@ export function SeparateSong({ t }: { t: UiStrings }) {
     setPosition(next);
   }
 
-  return <section className="stem-card" data-capability="separate-song" data-operation="tool-spec" data-state={working ? 'working' : result ? 'success' : error ? 'error' : 'idle'} aria-labelledby="stem-title">
+  return <section className="stem-card" data-capability="separate-song" data-shipsite-manual-tasks data-operation="tool-spec" data-state={working ? 'working' : result ? 'success' : error ? 'error' : 'idle'} aria-labelledby="stem-title">
     <h2 id="stem-title">{t.toolTitle}</h2>
     {!file && <p className="stem-hint">{t.toolHint}</p>}
     <form onSubmit={event => { event.preventDefault(); start(); }}>
@@ -225,8 +254,8 @@ export function SeparateSong({ t }: { t: UiStrings }) {
     <div data-tool-output="" data-state={result ? 'ready' : working ? 'working' : error ? 'error' : 'idle'} aria-busy={working} className={result ? 'stem-result' : undefined}>
       {result && <>
         <h3>{t.ready}</h3>
-        {(['vocals', 'backing'] as const).map(lane => <div key={lane} className="stem-lane" data-audition={track === lane}>
-          <div className="stem-lane-label"><strong>{t[lane]}</strong><a className="quiet" href={result.urls[lane]} download={`${file?.name.replace(/\.[^.]+$/, '')}-${lane}.wav`}>{lane === 'vocals' ? t.exportVocals : t.exportBacking}</a></div>
+        {(['vocals', 'backing'] as const).map(lane => <div key={lane} className="stem-lane" data-audition={audition === lane}>
+          <div className="stem-lane-label"><strong>{t[lane]}</strong><button type="button" className="quiet" onClick={() => void download(lane)}>{lane === 'vocals' ? t.exportVocals : t.exportBacking}</button></div>
           <Wave levels={result[lane]} fraction={Math.min(1, position / duration)} />
         </div>)}
         <label className="stem-position"><span>{t.position}</span><output>{clock(position)} / {clock(duration)}</output>
@@ -234,7 +263,7 @@ export function SeparateSong({ t }: { t: UiStrings }) {
         </label>
         <div className="stem-player">
           <label htmlFor="listen-track" className="stem-listen"><span>{t.listen}</span>
-            <select id="listen-track" value={track} onChange={event => selectTrack(event.currentTarget.value as Track)}>
+            <select id="listen-track" value={audition} onChange={event => selectTrack(event.currentTarget.value as Track)}>
               <option value="vocals">{t.vocals}</option><option value="backing">{t.backing}</option><option value="original">{t.original}</option>
             </select>
           </label>
@@ -245,7 +274,7 @@ export function SeparateSong({ t }: { t: UiStrings }) {
         </div>
         <audio ref={audio} src={result.urls.vocals} preload="metadata"
           onTimeUpdate={event => { if (event.currentTarget.readyState) setPosition(event.currentTarget.currentTime); }}
-          onPlay={syncPlayback} onPause={syncPlayback} onPlaying={syncPlayback} onEmptied={syncPlayback} onEnded={syncPlayback} />
+          onPlay={syncPlayback} onPause={syncPlayback} onPlaying={() => { syncPlayback(); if (!sample.current) track('listen', { ...tool, track: audition }); }} onEmptied={syncPlayback} onEnded={syncPlayback} />
       </>}
     </div>
   </section>;

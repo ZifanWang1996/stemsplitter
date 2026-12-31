@@ -19,6 +19,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
       </div>
       <div className="home-guide">
         <div className="wrap entrance-note"><p className="reading">{t.lastUpdated} <time dateTime="2026-11-28">{new Intl.DateTimeFormat(config.language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date('2026-11-28'))}</time></p></div>
+        <div className="wrap entrance-note"><p className="reading">Have a backing track already? <a href="/practice-loop/">Loop a section and slow it down</a> without splitting again.</p></div>
         {note && <div className="wrap entrance-note"><p className="reading">{renderCopy(note)}</p></div>}
         {content.sections.map(section => <section className="wrap rehearsal-section" key={section.id} id={section.id}>
           <div className="reading"><h2>{section.title}</h2><p>{renderCopy(section.body)}</p>
@@ -33,3 +34,4 @@ export function HomePage({ content, config }: NativeRouteProps) {
     <SiteFooter config={config} />
   </>;
 }
+

@@ -27,19 +27,9 @@ import "./globals.css";
 
 type NotFoundCopy = { title: string; heading: string; body: string; home: string; skip: string; menu: string };
 
-// The primary language is en or zh; the secondary locales the platform mounts
-// under /{code}/ (shared/site-locales.ts) are covered too so a visitor who
-// mistypes a localized URL is not answered in a language the site never uses.
-// Anything else falls back to English rather than shipping a wrong-language page.
+// The public site is English only. Use the English 404 navigation and metadata.
 const NOT_FOUND_COPY: Record<string, NotFoundCopy> = {
   en: { title: "Page not found", heading: "Page not found", body: "The page you asked for does not exist or has moved.", home: "Back to home", skip: "Skip to content", menu: "Menu" },
-  zh: { title: "页面不存在", heading: "页面不存在", body: "你访问的页面不存在，或者已经移动到别处。", home: "返回首页", skip: "跳到主要内容", menu: "菜单" },
-  es: { title: "Página no encontrada", heading: "Página no encontrada", body: "La página que buscas no existe o se ha movido.", home: "Volver al inicio", skip: "Saltar al contenido", menu: "Menú" },
-  ja: { title: "ページが見つかりません", heading: "ページが見つかりません", body: "お探しのページは存在しないか、移動しました。", home: "ホームに戻る", skip: "本文へスキップ", menu: "メニュー" },
-  de: { title: "Seite nicht gefunden", heading: "Seite nicht gefunden", body: "Die gesuchte Seite existiert nicht oder wurde verschoben.", home: "Zurück zur Startseite", skip: "Zum Inhalt springen", menu: "Menü" },
-  pt: { title: "Página não encontrada", heading: "Página não encontrada", body: "A página que você procura não existe ou foi movida.", home: "Voltar ao início", skip: "Ir para o conteúdo", menu: "Menu" },
-  fr: { title: "Page introuvable", heading: "Page introuvable", body: "La page demandée n'existe pas ou a été déplacée.", home: "Retour à l'accueil", skip: "Aller au contenu", menu: "Menu" },
-  ko: { title: "페이지를 찾을 수 없습니다", heading: "페이지를 찾을 수 없습니다", body: "요청하신 페이지가 없거나 다른 곳으로 옮겨졌습니다.", home: "홈으로 돌아가기", skip: "본문으로 건너뛰기", menu: "메뉴" },
 };
 
 // axe checks html-lang-valid as well as html-has-lang, so an unusable value in
