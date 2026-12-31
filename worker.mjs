@@ -190,6 +190,16 @@ export default {
         console.warn(`csp-route-unmapped:${routeKey} — withholding script-src (fail-open)`);
       }
     }
+    // CSP policies intersect. Extend each enforcing directive, including any
+    // separate policy on the asset, not just the first connect-src.
+    if (isHtml && env.SHIPSITE_ENVIRONMENT === "production") {
+      const key = "Content-Security-Policy";
+      const policies = [headers.get(key), response.headers.get(key)].filter(Boolean);
+      headers.set(key, policies.join(", ").replace(
+        /(^|[;,])(\s*)((?:connect-src|script-src(?:-elem)?)(?=\s|[;,]|$)[^;,]*)/gi,
+        (_, separator, space, directive) => separator + space + withMeasurementHosts(directive.trim()),
+      ));
+    }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
